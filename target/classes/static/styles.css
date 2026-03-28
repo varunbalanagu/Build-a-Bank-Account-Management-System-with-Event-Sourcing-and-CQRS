@@ -1,0 +1,246 @@
+:root {
+    --bg: #f7f3eb;
+    --ink: #171717;
+    --panel: rgba(255, 255, 255, 0.72);
+    --line: rgba(23, 23, 23, 0.12);
+    --accent: #d94f30;
+    --accent-2: #0f7a68;
+    --muted: #6b6660;
+    --shadow: 0 14px 40px rgba(23, 23, 23, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: "Manrope", sans-serif;
+    color: var(--ink);
+    background: radial-gradient(circle at 10% 10%, #fff4e6 0%, #f7f3eb 45%, #efe8de 100%);
+}
+
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.bg-orb {
+    position: fixed;
+    border-radius: 999px;
+    filter: blur(40px);
+    pointer-events: none;
+}
+
+.orb-1 {
+    width: 300px;
+    height: 300px;
+    top: -80px;
+    right: -80px;
+    background: rgba(217, 79, 48, 0.3);
+}
+
+.orb-2 {
+    width: 240px;
+    height: 240px;
+    bottom: -70px;
+    left: -60px;
+    background: rgba(15, 122, 104, 0.25);
+}
+
+.hero {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 1rem 0.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin: 0;
+    font-family: "Space Mono", monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+}
+
+h1 {
+    margin: 0.3rem 0 0;
+    font-size: clamp(1.8rem, 2.6vw, 3rem);
+    font-weight: 800;
+}
+
+.subtitle {
+    margin: 0.5rem 0 1rem;
+    color: var(--muted);
+}
+
+.hero-meta {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.pill {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.82rem;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.pill.link {
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.layout {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 1rem;
+    backdrop-filter: blur(6px);
+}
+
+.panel h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.2rem;
+}
+
+.card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 0.9rem;
+    background: rgba(255, 255, 255, 0.75);
+    margin-bottom: 0.8rem;
+}
+
+.card h3 {
+    margin: 0 0 0.6rem;
+    font-size: 0.98rem;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+}
+
+input,
+button {
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+}
+
+input {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+button {
+    background: linear-gradient(135deg, #1d1d1d, #3a3a3a);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 120ms ease, filter 120ms ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+
+button.warn {
+    background: linear-gradient(135deg, #c73612, #d94f30);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+}
+
+.actions {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.top-space {
+    justify-content: flex-end;
+}
+
+#outputBox {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 700px;
+    overflow: auto;
+    background: #161616;
+    color: #f0f0f0;
+    border-radius: 12px;
+    border: 1px solid #2c2c2c;
+    padding: 0.9rem;
+    font-size: 0.82rem;
+    font-family: "Space Mono", monospace;
+    line-height: 1.45;
+}
+
+.footer {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.4rem 1rem 1.3rem;
+    color: var(--muted);
+    font-size: 0.83rem;
+}
+
+@media (min-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "commands queries"
+            "output output";
+    }
+
+    .commands {
+        grid-area: commands;
+    }
+
+    .queries {
+        grid-area: queries;
+    }
+
+    .output {
+        grid-area: output;
+    }
+
+    .row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

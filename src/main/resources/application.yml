@@ -1,0 +1,21 @@
+server:
+  port: ${API_PORT:8080}
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/bank_db}
+    username: ${DB_USER:user}
+    password: ${DB_PASSWORD:password}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  snapshot:
+    interval: 50

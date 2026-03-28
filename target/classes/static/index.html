@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bank ES-CQRS Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-grid"></div>
+
+<header class="hero">
+    <p class="eyebrow">Event Sourcing + CQRS</p>
+    <h1>Bank Account Control Room</h1>
+    <p class="subtitle">A compact dashboard for command actions and projection-based queries.</p>
+    <div class="hero-meta">
+        <span id="healthBadge" class="pill">Checking health...</span>
+        <a class="pill link" href="/actuator/health" target="_blank" rel="noopener noreferrer">Actuator</a>
+    </div>
+</header>
+
+<main class="layout">
+    <section class="panel commands">
+        <h2>Command Side</h2>
+
+        <form id="createForm" class="card">
+            <h3>Create Account</h3>
+            <label>Account ID<input name="accountId" required /></label>
+            <label>Owner Name<input name="ownerName" required /></label>
+            <div class="row">
+                <label>Initial Balance<input name="initialBalance" type="number" step="0.01" min="0" value="0" required /></label>
+                <label>Currency<input name="currency" value="USD" maxlength="3" required /></label>
+            </div>
+            <button type="submit">Create</button>
+        </form>
+
+        <form id="depositForm" class="card">
+            <h3>Deposit</h3>
+            <label>Account ID<input name="accountId" required /></label>
+            <div class="row">
+                <label>Amount<input name="amount" type="number" step="0.01" min="0.01" required /></label>
+                <label>Transaction ID<input name="transactionId" required /></label>
+            </div>
+            <label>Description<input name="description" /></label>
+            <button type="submit">Deposit</button>
+        </form>
+
+        <form id="withdrawForm" class="card">
+            <h3>Withdraw</h3>
+            <label>Account ID<input name="accountId" required /></label>
+            <div class="row">
+                <label>Amount<input name="amount" type="number" step="0.01" min="0.01" required /></label>
+                <label>Transaction ID<input name="transactionId" required /></label>
+            </div>
+            <label>Description<input name="description" /></label>
+            <button type="submit">Withdraw</button>
+        </form>
+
+        <form id="closeForm" class="card">
+            <h3>Close Account</h3>
+            <label>Account ID<input name="accountId" required /></label>
+            <label>Reason<input name="reason" /></label>
+            <button type="submit">Close</button>
+        </form>
+    </section>
+
+    <section class="panel queries">
+        <h2>Query Side</h2>
+
+        <form id="summaryForm" class="card">
+            <h3>Account Summary</h3>
+            <div class="row">
+                <label>Account ID<input id="summaryAccountId" name="accountId" required /></label>
+                <label class="top-space"><button type="submit">Fetch</button></label>
+            </div>
+        </form>
+
+        <form id="transactionsForm" class="card">
+            <h3>Transaction History</h3>
+            <div class="row">
+                <label>Account ID<input name="accountId" required /></label>
+                <label>Page<input name="page" type="number" min="1" value="1" /></label>
+                <label>Page Size<input name="pageSize" type="number" min="1" value="10" /></label>
+            </div>
+            <button type="submit">Fetch Transactions</button>
+        </form>
+
+        <form id="eventsForm" class="card">
+            <h3>Event Stream</h3>
+            <div class="row">
+                <label>Account ID<input name="accountId" required /></label>
+                <label class="top-space"><button type="submit">Fetch Events</button></label>
+            </div>
+        </form>
+
+        <form id="timeTravelForm" class="card">
+            <h3>Time-Travel Balance</h3>
+            <label>Account ID<input name="accountId" required /></label>
+            <label>Timestamp (ISO 8601)<input name="timestamp" placeholder="2026-03-25T12:00:00Z" required /></label>
+            <button type="submit">Get Balance At Time</button>
+        </form>
+
+        <div class="card row actions">
+            <button id="projectionStatusBtn" type="button">Projection Status</button>
+            <button id="projectionRebuildBtn" type="button" class="warn">Rebuild Projections</button>
+        </div>
+    </section>
+
+    <section class="panel output">
+        <h2>Response</h2>
+        <pre id="outputBox">Run an action to see API responses here.</pre>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>Frontend served by Spring Boot static resources.</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
